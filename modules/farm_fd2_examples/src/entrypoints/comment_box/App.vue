@@ -34,7 +34,7 @@
             data-cy="insert-comment-button"
             variant="outline-primary"
             size="sm"
-            v-bind:disabled="hasComment"
+            v-bind:disabled="this.hasComment"
             v-on:click="this.form.comment = 'comment'"
           >
             Insert Comment
@@ -46,6 +46,7 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.comment = ''"
+            v-bind:disabled="!this.hasComment"
           >
             Clear Comment
           </BButton>
