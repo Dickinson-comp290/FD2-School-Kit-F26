@@ -97,7 +97,7 @@ export default {
   name: 'WinterKill',
   emits: ['ready', 'valid', 'update:picked', 'update:date'],
   props: {
-    /**
+    /**git pull --ff-only upstream
      * The state of the checkbox indicating if the crop will be winter killed.
      * @type {Boolean}
      * @default false
@@ -149,7 +149,7 @@ export default {
       return (
         this.chosenDate === '' ||
         this.chosenDate === 'Invalid Date' ||
-        this.chosenDate === null
+        this.chosenDate === false
       );
     },
     /**
