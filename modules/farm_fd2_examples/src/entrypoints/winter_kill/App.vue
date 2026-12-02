@@ -27,10 +27,25 @@
         <tr>
           <th>Prop</th>
           <th>Control</th>
-          <th>Validity</th>
+          <th>Value</th>
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td>Checkbox State</td>
+          <td>
+            <BButton
+              id="toggle-checkbox"
+              data-cy="toggle-checkbox"
+              v-on:click="toggleCheckbox"
+              variant="outline-primary"
+              size="sm"
+            >
+              Toggle Checkbox
+            </BButton>
+          </td>
+          <td>{{ checkboxState }}</td>
+        </tr>
         <tr>
           <td>Date Required</td>
           <td>
@@ -46,35 +61,6 @@
           </td>
         </tr>
         <tr>
-          <td>Show Check Box</td>
-          <td>
-            <BFormCheckbox
-              id="styling-checkbox"
-              data-cy="styling-checkbox"
-              switch
-              v-model="validity.showStyling"
-            />
-          </td>
-          <td>
-            {{ validity.showStyling }}
-          </td>
-        </tr>
-        <tr>
-          <td>Checkbox State</td>
-          <td>
-            <BButton
-              id="toggle-checkbox"
-              data-cy="toggle-checkbox"
-              v-on:click="toggleCheckbox"
-              variant="outline-primary"
-              size="sm"
-            >
-              Toggle Checkbox
-            </BButton>
-          </td>
-          <td>{{ check }}</td>
-        </tr>
-        <tr>
           <td>Next Date</td>
           <td>
             <BButton
@@ -87,8 +73,23 @@
               Next Date
             </BButton>
           </td>
-          <td>{{ check }}</td>
+          <td>{{ date }}</td>
         </tr>
+        <tr>
+          <td>Show Check Mark</td>
+          <td>
+            <BFormCheckbox
+              id="styling-checkbox"
+              data-cy="styling-checkbox"
+              switch
+              v-model="validity.showStyling"
+            />
+          </td>
+          <td>
+            {{ validity.showStyling }}
+          </td>
+        </tr>
+        
       </tbody>
     </table>
 
@@ -110,7 +111,7 @@
           <td>{{ date }}</td>
         </tr>
         <tr>
-          <td>valid</td>
+          <td>Validity</td>
           <td>{{ validity.isValid }}</td>
         </tr>
       </tbody>
