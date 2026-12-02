@@ -133,6 +133,32 @@
         </td>
         <td>{{ validity.showStyling }}</td>
       </tr>
+      <tr>
+        <td>required</td>
+        <td>
+          <BFormCheckbox
+            id="required-checkbox"
+            data-cy="required-checkbox"
+            switch
+            v-model="required"
+          />
+        </td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+
+        <td>{{ required }}</td>
+      </tr>
+      
+      
     </tbody>
   </table>
 
