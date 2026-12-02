@@ -89,7 +89,6 @@
             {{ validity.showStyling }}
           </td>
         </tr>
-        
       </tbody>
     </table>
 
