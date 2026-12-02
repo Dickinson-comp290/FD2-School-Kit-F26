@@ -61,10 +61,7 @@ export default {
      * The name of the location for which the `BedPicker` should show beds.
      * The `BedPicker` will fetch any beds associated with this location.
      */
-    location: {
-      type: String,
-      required: true,
-    },
+    
     /**
      * The beds that are currently picked.
      */
@@ -85,6 +82,11 @@ export default {
     showValidityStyling: {
       type: Boolean,
       default: false,
+    },
+
+    location: {
+      type: String,
+      required: true,
     },
   },
   data() {
