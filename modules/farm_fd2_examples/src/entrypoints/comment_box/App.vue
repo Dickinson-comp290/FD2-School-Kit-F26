@@ -34,6 +34,7 @@
             data-cy="insert-comment-button"
             variant="outline-primary"
             size="sm"
+            v-bind:disabled="this.hasComment"
             v-on:click="this.form.comment = 'comment'"
           >
             Insert Comment
@@ -45,6 +46,7 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.comment = ''"
+            v-bind:disabled="!this.hasComment"
           >
             Clear Comment
           </BButton>
@@ -85,55 +87,58 @@
 </template>
 
 <script>
-import CommentBox from '@comps/CommentBox/CommentBox.vue';
-import { BButton } from 'bootstrap-vue-next';
+  import CommentBox from '@comps/CommentBox/CommentBox.vue';
+  import { BButton } from 'bootstrap-vue-next';
 
-export default {
-  components: {
-    CommentBox,
-    BButton,
-  },
-  data() {
-    return {
-      form: {
-        comment: '',
-      },
-      validity: {
-        comment: false,
-      },
-      ready: {
-        comment: false,
-      },
-      createdCount: 0,
-    };
-  },
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount === 2;
+  export default {
+    components: {
+      CommentBox,
+      BButton,
     },
-  },
-  methods: {
-    handleReady(ready) {
-      this.ready.comment = ready;
+    data() {
+      return {
+        form: {
+          comment: '',
+        },
+        validity: {
+          comment: false,
+        },
+        ready: {
+          comment: false,
+        },
+        createdCount: 0,
+      };
+    },
+    computed: {
+      hasComment() {
+        return this.form.comment != null && this.form.comment.length > 0;
+      },
+      pageDoneLoading() {
+        return this.createdCount === 2;
+      },
+    },
+    methods: {
+      handleReady(ready) {
+        this.ready.comment = ready;
+        this.createdCount++;
+      },
+    },
+    created() {
       this.createdCount++;
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-date-selector-hack {
-  display: none;
-}
+  date-selector-hack {
+    display: none;
+  }
 </style>
