@@ -28,6 +28,8 @@ For those preferring a managed approach, [Farmier](https://farmier.com/) offers 
 
 ## Help and Communications
 
+## Joe Mullen
+
 The FarmData2 community communicates on the [FarmData2 Zulip Chat](https://farmdata2.zulipchat.com). Feel free to get in touch there with questions, comments, and suggestions.
 
 Feature requests and bug reports related to the operation of FarmData2 can reported in the [FarmData2 Issue Tracker](https://github.com/FarmData2/FarmData2/issues) on GitHub or discussed in the [FarmData2 Zulip Chat](https://farmdata2.zulipchat.com).
