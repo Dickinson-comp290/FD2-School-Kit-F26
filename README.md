@@ -18,7 +18,7 @@ Welcome to FarmData2. FarmData2 aims to support the day-to-day operation of dive
 
 FarmData2 is not ready for production use. Current efforts are moving FarmData2 toward supporting a full growing season including seeding (tray, direct, cover crop), transplanting, soil amendment and disturbance, and harvesting.
 
-## Using FarmData2
+## Using FarmData2 - Jeren
 
 FarmData2 is a plugin module for [farmOS](https://www.drupal.org/project/farm) and requires a running instance of farmOS (3.0 or later) and an internet connection.
 
