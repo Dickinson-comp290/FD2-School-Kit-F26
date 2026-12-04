@@ -95,27 +95,4 @@ describe('Test the default WinterKill content', () => {
         );
       });
   });
-
-  it('Shows and hides the Next Date button based on date validity', () => {
-    const readySpy = cy.spy().as('readySpy');
-
-    cy.mount(WinterKill, {
-      props: {
-        picked: true,
-        required: true,
-        date: '2026-01-01',
-        showValidityStyling: true,
-        onReady: readySpy,
-      },
-    });
-
-    cy.get('@readySpy')
-      .should('have.been.calledOnce')
-      .then(() => {
-        cy.get('[data-cy="winter-kill-next-date"]').should('exist');
-
-        cy.get('[data-cy="winter-kill-date-input"]').clear();
-        cy.get('[data-cy="winter-kill-next-date"]').should('not.exist');
-      });
-  });
 });

@@ -61,6 +61,21 @@
           </td>
         </tr>
         <tr>
+          <td>Next Date</td>
+          <td>
+            <BButton
+              id="next-date"
+              data-cy="next-date"
+              v-on:click="incrementDate"
+              variant="outline-primary"
+              size="sm"
+            >
+              Next Date
+            </BButton>
+          </td>
+          <td>{{ date }}</td>
+        </tr>
+        <tr>
           <td>Show Check Mark</td>
           <td>
             <BFormCheckbox
@@ -171,6 +186,12 @@
           this.check = true;
         }
         this.updateValidState();
+      },
+      incrementDate() {
+        if (this.date) {
+          this.date = dayjs(this.date).add(1, 'day').format('YYYY-MM-DD');
+          this.updateValidState();
+        }
       },
       updateValidState() {
         const isValid =

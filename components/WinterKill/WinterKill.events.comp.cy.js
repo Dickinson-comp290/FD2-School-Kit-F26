@@ -189,29 +189,6 @@ describe('Test the WinterKill component events', () => {
       });
   });
 
-  it('Emits the incremented date when Next Date is clicked', () => {
-    const readySpy = cy.spy().as('readySpy');
-    const updateSpy = cy.spy().as('updateSpy');
-
-    cy.mount(WinterKill, {
-      props: {
-        onReady: readySpy,
-        'onUpdate:date': updateSpy,
-        picked: true,
-        date: '2026-01-01',
-        required: true,
-        showValidityStyling: true,
-      },
-    });
-
-    cy.get('@readySpy')
-      .should('have.been.calledOnce')
-      .then(() => {
-        cy.get('[data-cy="winter-kill-next-date"]').click();
-        cy.get('@updateSpy').should('have.been.calledWith', '2026-01-02');
-      });
-  });
-
   it('Emits "valid" true when component becomes valid', () => {
     const readySpy = cy.spy().as('readySpy');
     const validSpy = cy.spy().as('validSpy');
