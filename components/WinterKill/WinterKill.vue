@@ -47,17 +47,6 @@
             A valid estimated kill date is required.
           </BFormInvalidFeedback>
         </div>
-        <BButton
-          v-if="isValid"
-          id="winter-kill-next-date"
-          data-cy="winter-kill-next-date"
-          v-on:click="incrementDate"
-          variant="outline-primary"
-          size="sm"
-          class="mt-2"
-        >
-          Next Date
-        </BButton>
       </div>
     </div>
   </BFormGroup>
@@ -211,13 +200,6 @@
       },
     },
     methods: {
-      incrementDate() {
-        if (this.isValid) {
-          this.chosenDate = dayjs(this.chosenDate)
-            .add(1, 'day')
-            .format('YYYY-MM-DD');
-        }
-      },
       // Handles changes to the checkbox state and updates the date if the checkbox is selected.
       handleCheckboxChange(event) {
         const isChecked = event.target ? event.target.checked : event;

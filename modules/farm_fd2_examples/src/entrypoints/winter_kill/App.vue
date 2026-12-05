@@ -60,6 +60,22 @@
             {{ required }}
           </td>
         </tr>
+        <tr data-cy="next-date-row">
+          <td>Next Date</td>
+          <td>
+            <BButton
+              v-if="nextDateVisible"
+              id="next-date"
+              data-cy="next-date"
+              v-on:click="incrementDate"
+              variant="outline-primary"
+              size="sm"
+            >
+              Next Date
+            </BButton>
+          </td>
+          <td>{{ date }}</td>
+        </tr>
         <tr>
           <td>Show Check Mark</td>
           <td>
@@ -135,6 +151,11 @@
       pageDoneLoading() {
         return this.createdCount == 2;
       },
+      nextDateVisible() {
+        return (
+          this.checkboxState && this.date !== '' && dayjs(this.date).isValid()
+        );
+      },
     },
     watch: {
       required() {
@@ -171,6 +192,12 @@
           this.check = true;
         }
         this.updateValidState();
+      },
+      incrementDate() {
+        if (this.nextDateVisible) {
+          this.date = dayjs(this.date).add(1, 'day').format('YYYY-MM-DD');
+          this.updateValidState();
+        }
       },
       updateValidState() {
         const isValid =
