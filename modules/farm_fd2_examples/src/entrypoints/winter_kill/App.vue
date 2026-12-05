@@ -27,10 +27,31 @@
         <tr>
           <th>Prop</th>
           <th>Control</th>
-          <th>Value</th>
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td>Required for Date</td>
+          <td>
+            <BFormCheckbox
+              id="required-checkbox"
+              data-cy="required-checkbox"
+              switch
+              v-model="required"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>Show Validity Styling</td>
+          <td>
+            <BFormCheckbox
+              id="styling-checkbox"
+              data-cy="styling-checkbox"
+              switch
+              v-model="validity.showStyling"
+            />
+          </td>
+        </tr>
         <tr>
           <td>Checkbox State</td>
           <td>
@@ -44,27 +65,11 @@
               Toggle Checkbox
             </BButton>
           </td>
-          <td>{{ checkboxState }}</td>
         </tr>
         <tr>
-          <td>Date Required</td>
-          <td>
-            <BFormCheckbox
-              id="required-checkbox"
-              data-cy="required-checkbox"
-              switch
-              v-model="required"
-            />
-          </td>
-          <td>
-            {{ required }}
-          </td>
-        </tr>
-        <tr data-cy="next-date-row">
-          <td>Next Date</td>
+          <td>Change Date</td>
           <td>
             <BButton
-              v-if="nextDateVisible"
               id="next-date"
               data-cy="next-date"
               v-on:click="incrementDate"
@@ -73,21 +78,6 @@
             >
               Next Date
             </BButton>
-          </td>
-          <td>{{ date }}</td>
-        </tr>
-        <tr>
-          <td>Show Check Mark</td>
-          <td>
-            <BFormCheckbox
-              id="styling-checkbox"
-              data-cy="styling-checkbox"
-              switch
-              v-model="validity.showStyling"
-            />
-          </td>
-          <td>
-            {{ validity.showStyling }}
           </td>
         </tr>
       </tbody>
@@ -103,15 +93,15 @@
       </thead>
       <tbody>
         <tr>
-          <td>Box checked</td>
+          <td>checkboxState</td>
           <td>{{ checkboxState }}</td>
         </tr>
         <tr>
-          <td>Date filled</td>
-          <td>{{ date }}</td>
+          <td>date</td>
+          <td>{{ checkboxState ? date : 'N/A' }}</td>
         </tr>
         <tr>
-          <td>Validity</td>
+          <td>valid</td>
           <td>{{ validity.isValid }}</td>
         </tr>
       </tbody>
@@ -127,101 +117,87 @@
 </template>
 
 <script>
-  import WinterKill from '@comps/WinterKill/WinterKill.vue';
-  import dayjs from 'dayjs';
+import WinterKill from '@comps/WinterKill/WinterKill.vue';
+import dayjs from 'dayjs';
 
-  export default {
-    components: {
-      WinterKill,
+export default {
+  components: {
+    WinterKill,
+  },
+  data() {
+    return {
+      required: true,
+      checkboxState: false,
+      date: '',
+      validity: {
+        showStyling: false,
+        isValid: true,
+      },
+      createdCount: 0,
+    };
+  },
+  computed: {
+    pageDoneLoading() {
+      return this.createdCount == 2;
     },
-    data() {
-      return {
-        required: true,
-        checkboxState: false,
-        date: '',
-        validity: {
-          showStyling: false,
-          isValid: true,
-        },
-        createdCount: 0,
-        check: false,
-      };
-    },
-    computed: {
-      pageDoneLoading() {
-        return this.createdCount == 2;
-      },
-      nextDateVisible() {
-        return (
-          this.checkboxState && this.date !== '' && dayjs(this.date).isValid()
-        );
-      },
-    },
-    watch: {
-      required() {
-        this.updateValidState();
-      },
-    },
-    methods: {
-      handleUpdateCheckboxState(newState) {
-        this.checkboxState = newState;
-        if (!newState) {
-          this.date = '';
-        } else if (!this.date) {
-          const nextYear = new Date().getFullYear() + 1;
-          this.date = dayjs(new Date(nextYear, 0, 1)).format('YYYY-MM-DD');
-        }
-        this.updateValidState();
-      },
-      handleUpdateDate(newDate) {
-        this.date = newDate;
-        this.updateValidState();
-        this.check = true;
-      },
-      handleValid(valid) {
-        this.validity.isValid = valid;
-      },
-      toggleCheckbox() {
-        this.checkboxState = !this.checkboxState;
-        if (!this.checkboxState) {
-          this.date = '';
-          this.check = false;
-        } else if (!this.date) {
-          const nextYear = new Date().getFullYear() + 1;
-          this.date = dayjs(new Date(nextYear, 0, 1)).format('YYYY-MM-DD');
-          this.check = true;
-        }
-        this.updateValidState();
-      },
-      incrementDate() {
-        if (this.nextDateVisible) {
-          this.date = dayjs(this.date).add(1, 'day').format('YYYY-MM-DD');
-          this.updateValidState();
-        }
-      },
-      updateValidState() {
-        const isValid =
-          !this.required || !this.checkboxState || dayjs(this.date).isValid();
-        this.validity.isValid = isValid;
-      },
-    },
-    created() {
-      this.createdCount++;
+  },
+  methods: {
+    handleUpdateCheckboxState(newState) {
+      this.checkboxState = newState;
+      if (!newState) {
+        this.date = '';
+      } else if (!this.date) {
+        const nextYear = new Date().getFullYear() + 1;
+        this.date = dayjs(new Date(nextYear, 0, 1)).format('YYYY-MM-DD');
+      }
       this.updateValidState();
     },
-  };
+    handleUpdateDate(newDate) {
+      this.date = newDate;
+      this.updateValidState();
+    },
+    handleValid(valid) {
+      this.validity.isValid = valid;
+    },
+    toggleCheckbox() {
+      this.checkboxState = !this.checkboxState;
+      if (!this.checkboxState) {
+        this.date = '';
+      } else if (!this.date) {
+        const nextYear = new Date().getFullYear() + 1;
+        this.date = dayjs(new Date(nextYear, 0, 1)).format('YYYY-MM-DD');
+      }
+      this.updateValidState();
+    },
+    incrementDate() {
+      if (this.date) {
+        this.date = dayjs(this.date).add(1, 'day').format('YYYY-MM-DD');
+        this.updateValidState();
+      }
+    },
+    updateValidState() {
+      const isValid =
+        !this.required || (this.checkboxState && dayjs(this.date).isValid());
+      this.validity.isValid = isValid;
+    },
+  },
+  created() {
+    this.createdCount++;
+    this.updateValidState();
+  },
+};
 </script>
 
 <style>
-  @import url('@css/fd2-examples.css');
-  @import url('@css/fd2-mobile.css');
+@import url('@css/fd2-examples.css');
+@import url('@css/fd2-mobile.css');
 
-  /**
+/**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-  winter-kill-hack {
-    display: none;
-  }
+winter-kill-hack {
+  display: none;
+}
 </style>
