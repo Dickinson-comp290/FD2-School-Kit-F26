@@ -84,7 +84,13 @@ let viteConfig = {
   },
 };
 
-console.log('Building: ');
-console.log(viteConfig.build.rollupOptions.input);
+export default defineConfig(({ command }) => {
+  if (command === 'serve') {
+    delete viteConfig.build.rollupOptions;
+  } else {
+    console.log('Building: ');
+    console.log(viteConfig.build.rollupOptions.input);
+  }
 
-export default defineConfig(viteConfig);
+  return viteConfig;
+});
