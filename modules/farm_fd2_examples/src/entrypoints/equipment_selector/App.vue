@@ -44,17 +44,6 @@
         </td>
       </tr>
       <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-      </tr>
-      <tr>
         <td>selected</td>
         <td>
           <BButton
@@ -79,6 +68,17 @@
           >
             Remove Last
           </BButton>
+        </td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
         </td>
       </tr>
     </tbody>
@@ -114,48 +114,48 @@
 </template>
 
 <script>
-import EquipmentSelector from '@comps/EquipmentSelector/EquipmentSelector.vue';
+  import EquipmentSelector from '@comps/EquipmentSelector/EquipmentSelector.vue';
 
-export default {
-  components: {
-    EquipmentSelector,
-  },
-  data() {
-    return {
-      required: true,
-      form: {
-        selected: [],
-      },
-      validity: {
-        showStyling: false,
-        selected: false,
-      },
-      createdCount: 0,
-    };
-  },
-  methods: {},
-  watch: {},
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      EquipmentSelector,
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    data() {
+      return {
+        required: true,
+        form: {
+          selected: [],
+        },
+        validity: {
+          showStyling: false,
+          selected: false,
+        },
+        createdCount: 0,
+      };
+    },
+    methods: {},
+    watch: {},
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-selector-base-hack {
-  display: none;
-}
+  selector-base-hack {
+    display: none;
+  }
 </style>
