@@ -32,36 +32,7 @@
       </thead>
       <tbody>
         <tr>
-          <td>Checkbox State</td>
-          <td>
-            <BButton
-              id="toggle-checkbox"
-              data-cy="toggle-checkbox"
-              v-on:click="toggleCheckbox"
-              variant="outline-primary"
-              size="sm"
-            >
-              Toggle Checkbox
-            </BButton>
-          </td>
-          <td>{{ checkboxState }}</td>
-        </tr>
-        <tr>
-          <td>Date Required</td>
-          <td>
-            <BFormCheckbox
-              id="required-checkbox"
-              data-cy="required-checkbox"
-              switch
-              v-model="required"
-            />
-          </td>
-          <td>
-            {{ required }}
-          </td>
-        </tr>
-        <tr>
-          <td>Next Date</td>
+          <td>date</td>
           <td>
             <BButton
               id="next-date"
@@ -76,7 +47,37 @@
           <td>{{ date }}</td>
         </tr>
         <tr>
-          <td>Show Check Mark</td>
+          <td>picked</td>
+          <td>
+            <BButton
+              id="toggle-checkbox"
+              data-cy="toggle-checkbox"
+              v-on:click="toggleCheckbox"
+              variant="outline-primary"
+              size="sm"
+            >
+              Toggle Checkbox
+            </BButton>
+          </td>
+          <td>{{ checkboxState }}</td>
+        </tr>
+        <tr>
+          <td>required</td>
+          <td>
+            <BFormCheckbox
+              id="required-checkbox"
+              data-cy="required-checkbox"
+              switch
+              v-model="required"
+            />
+          </td>
+          <td>
+            {{ required }}
+          </td>
+        </tr>
+
+        <tr>
+          <td>showValidityStyling</td>
           <td>
             <BFormCheckbox
               id="styling-checkbox"
@@ -102,15 +103,15 @@
       </thead>
       <tbody>
         <tr>
-          <td>Box checked</td>
-          <td>{{ checkboxState }}</td>
-        </tr>
-        <tr>
-          <td>Date filled</td>
+          <td>update:date</td>
           <td>{{ date }}</td>
         </tr>
         <tr>
-          <td>Validity</td>
+          <td>update:picked</td>
+          <td>{{ checkboxState }}</td>
+        </tr>
+        <tr>
+          <td>valid</td>
           <td>{{ validity.isValid }}</td>
         </tr>
       </tbody>
