@@ -151,6 +151,11 @@
       pageDoneLoading() {
         return this.createdCount == 2;
       },
+      nextDateVisible() {
+        return (
+          this.checkboxState && this.date !== '' && dayjs(this.date).isValid()
+        );
+      },
     },
     watch: {
       required() {
@@ -189,7 +194,7 @@
         this.updateValidState();
       },
       incrementDate() {
-        if (this.date) {
+        if (this.nextDateVisible) {
           this.date = dayjs(this.date).add(1, 'day').format('YYYY-MM-DD');
           this.updateValidState();
         }
