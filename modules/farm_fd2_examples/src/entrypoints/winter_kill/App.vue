@@ -40,6 +40,7 @@
               v-on:click="incrementDate"
               variant="outline-primary"
               size="sm"
+              v-if="checkboxState"
             >
               Next Date
             </BButton>
