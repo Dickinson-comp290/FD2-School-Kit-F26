@@ -9,7 +9,7 @@
   <MultiSelectorBase
     id="multi-selector-base"
     data-cy="multi-selector-base"
-    invalid-feedback-text="Selection cannot be empty."
+    v-bind:invalid-feedback-text="invalidText"
     v-bind:required="required"
     v-bind:showValidityStyling="validity.showStyling"
     v-bind:allowDuplicateSelections="allowDuplicates"
@@ -58,7 +58,7 @@
         </td>
       </tr>
       <tr>
-        <td>PopupUrl</td>
+        <td>popupUrl</td>
         <td>
           <BButton
             id="popup-url-button"
@@ -66,7 +66,7 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.popupUrl = 'date_selector'"
-            :disabled="this.popupUrl != null"
+            v-bind:disabled="this.popupUrl != null"
           >
             DateSelector URL
           </BButton>
@@ -76,7 +76,7 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.popupUrl = null"
-            :disabled="this.popupUrl == null"
+            v-bind:disabled="this.popupUrl == null"
           >
             Clear Url
           </BButton>
@@ -128,6 +128,19 @@
           />
         </td>
       </tr>
+      <tr>
+        <td>invalidFeedbackText</td>
+        <td>
+          <BFormTextarea
+            id="invalid-feedback-text"
+            data-cy="invalid-feedback-text"
+            placeholder="Enter some invalid feedback text..."
+            lazy
+            v-model="invalidText"
+            v-bind:formatter="(value) => value.trim()"
+          />
+        </td>
+      </tr>
     </tbody>
   </table>
 
@@ -148,6 +161,10 @@
         <td>valid</td>
         <td>{{ validity.selected }}</td>
       </tr>
+      <tr>
+        <td>value</td>
+        <td>{{ this.data }}</td>
+      </tr>
     </tbody>
   </table>
 
@@ -161,51 +178,52 @@
 </template>
 
 <script>
-import MultiSelectorBase from '@comps/MultiSelectorBase/MultiSelectorBase.vue';
+  import MultiSelectorBase from '@comps/MultiSelectorBase/MultiSelectorBase.vue';
 
-export default {
-  components: {
-    MultiSelectorBase,
-  },
-  data() {
-    return {
-      required: true,
-      form: {
-        selected: [],
-      },
-      validity: {
-        showStyling: false,
-        selected: false,
-      },
-      allowDuplicates: false,
-      createdCount: 0,
-      options: ['one', 'two', 'three', 'four', 'five'],
-      popupUrl: null,
-    };
-  },
-  methods: {},
-  watch: {},
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      MultiSelectorBase,
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    data() {
+      return {
+        required: true,
+        form: {
+          selected: [],
+        },
+        validity: {
+          showStyling: false,
+          selected: false,
+        },
+        allowDuplicates: false,
+        createdCount: 0,
+        options: ['one', 'two', 'three', 'four', 'five'],
+        popupUrl: null,
+        invalidText: '',
+      };
+    },
+    methods: {},
+    watch: {},
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-multi-selector-base-hack {
-  display: none;
-}
+  multi-selector-base-hack {
+    display: none;
+  }
 </style>
