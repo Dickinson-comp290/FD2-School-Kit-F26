@@ -32,30 +32,57 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>required</td>
+        <td>allowDuplicateSelections</td>
         <td>
           <BFormCheckbox
-            id="required-checkbox"
-            data-cy="required-checkbox"
+            id="duplicate-selections-checkbox"
+            data-cy="duplicate-selections-checkbox"
             switch
-            v-model="required"
+            v-model="allowDuplicates"
           />
         </td>
+        <td>{{ allowDuplicates }}</td>
       </tr>
       <tr>
-        <td>showValidityStyling</td>
+        <td>invalidFeedbackText</td>
         <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
+          <BFormTextarea
+            id="invalid-feedback-text"
+            data-cy="invalid-feedback-text"
+            placeholder="Enter some invalid feedback text..."
+            lazy
+            v-model="invalidText"
+            v-bind:formatter="(value) => value.trim()"
           />
         </td>
+        <td>{{ invalidText }}</td>
+      </tr>
+      <tr>
+        <td>options</td>
+        <td>
+          <BButton
+            id="add-option-button"
+            data-cy="add-option-button"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="
+              index = this.options.indexOf('six');
+              if (index > -1) {
+                this.options.splice(index, 1);
+              } else {
+                this.options.push('six');
+              }
+            "
+          >
+            Toggle sixth option
+          </BButton>
+        </td>
+        <td>{{ options }}</td>
       </tr>
       <tr>
         <td>popupUrl</td>
@@ -81,6 +108,19 @@
             Clear Url
           </BButton>
         </td>
+        <td>{{ popupUrl }}</td>
+      </tr>
+      <tr>
+        <td>required</td>
+        <td>
+          <BFormCheckbox
+            id="required-checkbox"
+            data-cy="required-checkbox"
+            switch
+            v-model="required"
+          />
+        </td>
+        <td>{{ required }}</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -95,51 +135,19 @@
             Select first option
           </BButton>
         </td>
+        <td>{{ form.selected }}</td>
       </tr>
       <tr>
-        <td>options</td>
-        <td>
-          <BButton
-            id="add-option-button"
-            data-cy="add-option-button"
-            variant="outline-primary"
-            size="sm"
-            v-on:click="
-              index = this.options.indexOf('six');
-              if (index > -1) {
-                this.options.splice(index, 1);
-              } else {
-                this.options.push('six');
-              }
-            "
-          >
-            Toggle sixth option
-          </BButton>
-        </td>
-      </tr>
-      <tr>
-        <td>allowDuplicateSelections</td>
+        <td>showValidityStyling</td>
         <td>
           <BFormCheckbox
-            id="duplicate-selections-checkbox"
-            data-cy="duplicate-selections-checkbox"
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
             switch
-            v-model="allowDuplicates"
+            v-model="validity.showStyling"
           />
         </td>
-      </tr>
-      <tr>
-        <td>invalidFeedbackText</td>
-        <td>
-          <BFormTextarea
-            id="invalid-feedback-text"
-            data-cy="invalid-feedback-text"
-            placeholder="Enter some invalid feedback text..."
-            lazy
-            v-model="invalidText"
-            v-bind:formatter="(value) => value.trim()"
-          />
-        </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
     </tbody>
   </table>
