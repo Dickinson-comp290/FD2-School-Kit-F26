@@ -42,7 +42,7 @@
               size="sm"
               v-bind:disabled="checkboxState == false"
             >
-              Next Date
+              Next
             </BButton>
           </td>
           <td>{{ date }}</td>
@@ -57,7 +57,7 @@
               variant="outline-primary"
               size="sm"
             >
-              Toggle Checkbox
+              Toggle
             </BButton>
           </td>
           <td>{{ checkboxState }}</td>
