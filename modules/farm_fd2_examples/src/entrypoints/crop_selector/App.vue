@@ -25,6 +25,7 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
@@ -38,6 +39,7 @@
             v-model="required"
           />
         </td>
+        <td>{{ required }}</td>
       </tr>
       <tr>
         <td>showValidityStyling</td>
@@ -49,6 +51,7 @@
             v-model="validity.showStyling"
           />
         </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -74,6 +77,7 @@
             Clear
           </BButton>
         </td>
+        <td>{{ this.form.selected }}</td>
       </tr>
     </tbody>
   </table>
@@ -108,48 +112,48 @@
 </template>
 
 <script>
-import CropSelector from '@comps/CropSelector/CropSelector.vue';
+  import CropSelector from '@comps/CropSelector/CropSelector.vue';
 
-export default {
-  components: {
-    CropSelector,
-  },
-  data() {
-    return {
-      required: true,
-      form: {
-        selected: '',
-      },
-      validity: {
-        showStyling: false,
-        selected: false,
-      },
-      createdCount: 0,
-    };
-  },
-  methods: {},
-  watch: {},
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      CropSelector,
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    data() {
+      return {
+        required: true,
+        form: {
+          selected: '',
+        },
+        validity: {
+          showStyling: false,
+          selected: false,
+        },
+        createdCount: 0,
+      };
+    },
+    methods: {},
+    watch: {},
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-selector-base-hack {
-  display: none;
-}
+  selector-base-hack {
+    display: none;
+  }
 </style>
