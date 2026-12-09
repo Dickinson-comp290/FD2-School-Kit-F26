@@ -52,9 +52,11 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.selected.push('Tractor')"
+            v-bind:disabled="this.form.selected.includes('Tractor')"
           >
-            Select Tractor
+            Tractor
           </BButton>
+          <br />
           <BButton
             id="remove-button"
             data-cy="remove-button"
