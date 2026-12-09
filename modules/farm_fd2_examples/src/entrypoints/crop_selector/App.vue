@@ -64,7 +64,7 @@
             v-on:click="this.form.selected = 'ARUGULA'"
             v-bind:disabled="this.form.selected == 'ARUGULA'"
           >
-            Select Arugula
+            Arugula
           </BButton>
           <BButton
             id="remove-button"
@@ -78,6 +78,17 @@
           </BButton>
         </td>
         <td>{{ this.form.selected }}</td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
       </tr>
     </tbody>
   </table>

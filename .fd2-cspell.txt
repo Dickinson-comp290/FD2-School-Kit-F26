@@ -45,6 +45,7 @@ getopt
 gids
 githubcli
 isready
+Jeren
 jsdoc
 jsdocrc
 keyout
