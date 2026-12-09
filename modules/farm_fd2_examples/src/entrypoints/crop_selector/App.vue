@@ -25,6 +25,7 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
@@ -38,6 +39,19 @@
             v-model="required"
           />
         </td>
+        <td>{{ required }}</td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -63,6 +77,7 @@
             Clear
           </BButton>
         </td>
+        <td>{{ this.form.selected }}</td>
       </tr>
       <tr>
         <td>showValidityStyling</td>
