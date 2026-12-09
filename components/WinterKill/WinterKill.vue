@@ -97,7 +97,7 @@
     name: 'WinterKill',
     emits: ['ready', 'valid', 'update:picked', 'update:date'],
     props: {
-      /**git pull --ff-only upstream
+      /**
        * The state of the checkbox indicating if the crop will be winter killed.
        * @type {Boolean}
        * @default false
@@ -147,9 +147,9 @@
        */
       isEmpty() {
         return (
-          !this.chosenDate ||
+          this.chosenDate === '' ||
           this.chosenDate === 'Invalid Date' ||
-          !dayjs(this.chosenDate).isValid()
+          this.chosenDate === null
         );
       },
       /**
@@ -157,11 +157,7 @@
        * @returns {Boolean}
        */
       isValid() {
-        return (
-          this.chosenDate !== '' &&
-          this.chosenDate !== false &&
-          dayjs(this.chosenDate).isValid()
-        );
+        return dayjs(this.chosenDate).isValid();
       },
       /**
        * Controls component styling for validity (i.e., when green check or red X should be displayed).
@@ -204,29 +200,20 @@
       handleCheckboxChange(event) {
         const isChecked = event.target ? event.target.checked : event;
         this.selectedCheckbox = isChecked;
-
         /**
          * The state of the checkbox changed.
          * @property {boolean} event whether the checkbox is checked or not.
          */
         this.$emit('update:picked', isChecked);
 
-        if (isChecked) {
-          if (!this.chosenDate) {
-            const nextYear = new Date().getFullYear() + 1;
-            const defaultDate = dayjs(new Date(nextYear, 0, 1)).format(
-              'YYYY-MM-DD'
-            );
-            this.chosenDate = defaultDate;
-          }
-        } else {
-          if (this.chosenDate !== '') {
-            this.chosenDate = '';
-          } else {
-            this.$emit('update:date', '');
-          }
+        if (isChecked && !this.chosenDate) {
+          const nextYear = new Date().getFullYear() + 1;
+          const defaultDate = dayjs(new Date(nextYear, 0, 1)).format(
+            'YYYY-MM-DD'
+          );
+          this.chosenDate = defaultDate;
+          this.$emit('update:date', defaultDate);
         }
-
         this.emitValidState();
       },
       // Emits the valid state of the component.
@@ -253,26 +240,13 @@
          * The selected date for winter kill changed.
          * @property {string} event the new date value.
          */
-        if (this.isValid) {
-          this.$emit('update:date', this.chosenDate);
-        } else {
-          this.chosenDate = '';
-          this.$emit('update:date', '');
-        }
+        this.$emit('update:date', this.chosenDate);
       },
       /**
        * Watches for changes in the date prop and updates the chosen date.
        */
       date() {
-        if (
-          this.date &&
-          this.date !== 'Invalid Date' &&
-          dayjs(this.date).isValid()
-        ) {
-          this.chosenDate = this.date;
-        } else {
-          this.chosenDate = '';
-        }
+        this.chosenDate = this.date;
       },
       /**
        * Watches for changes in the picked prop and updates the selectedCheckbox state.
