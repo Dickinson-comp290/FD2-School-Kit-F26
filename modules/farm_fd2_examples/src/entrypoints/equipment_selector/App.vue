@@ -29,6 +29,7 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
@@ -42,6 +43,7 @@
             v-model="required"
           />
         </td>
+        <td>{{ required }}</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -52,9 +54,11 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.selected.push('Tractor')"
+            v-bind:disabled="this.form.selected.includes('Tractor')"
           >
-            Select Tractor
+            Tractor
           </BButton>
+          <br />
           <BButton
             id="remove-button"
             data-cy="remove-button"
@@ -69,6 +73,7 @@
             Remove Last
           </BButton>
         </td>
+        <td>{{ form.selected }}</td>
       </tr>
       <tr>
         <td>showValidityStyling</td>
@@ -80,6 +85,7 @@
             v-model="validity.showStyling"
           />
         </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
     </tbody>
   </table>
