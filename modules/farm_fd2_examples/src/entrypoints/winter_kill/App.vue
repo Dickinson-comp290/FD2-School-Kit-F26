@@ -40,7 +40,7 @@
               v-on:click="incrementDate"
               variant="outline-primary"
               size="sm"
-              v-bind:disabled="checkboxState == false || !nextDateVisible"
+              v-bind:disabled="!nextDateVisible"
             >
               Next
             </BButton>
