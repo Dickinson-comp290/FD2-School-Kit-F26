@@ -8,7 +8,7 @@ describe('Activity Observation: Submit/Reset Buttons component', () => {
     cy.login('admin', 'admin');
     cy.visit('fd2/activity_observation/');
 
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation-submit-reset"]').should('exist');
   });
 
   afterEach(() => {

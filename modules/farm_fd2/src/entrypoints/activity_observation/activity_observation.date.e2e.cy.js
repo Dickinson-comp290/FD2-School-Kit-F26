@@ -8,7 +8,7 @@ describe('Activity Observation: Date Component', () => {
     cy.login('admin', 'admin');
     cy.visit('fd2/activity_observation/');
 
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation-date"]').should('exist');
   });
 
   afterEach(() => {

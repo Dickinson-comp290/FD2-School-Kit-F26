@@ -138,6 +138,7 @@
 </template>
 
 <script>
+  import * as farmosUtil from '@libs/farmosUtil/farmosUtil.js';
   import dayjs from 'dayjs';
   import DateSelector from '@comps/DateSelector/DateSelector.vue';
   import CommentBox from '@comps/CommentBox/CommentBox.vue';
@@ -412,6 +413,12 @@
      * will simply increment `this.createdCount`.
      */
     created() {
+      let logCategoryObjects = farmosUtil.getLogCategories();
+      console.log('logCategoryObjects:', logCategoryObjects);
+      let logCategories = logCategoryObjects.map(
+        (category) => category.attributes.name
+      );
+      console.log('logCategories:', logCategories);
       this.createdCount++;
 
       if (window.Cypress) {

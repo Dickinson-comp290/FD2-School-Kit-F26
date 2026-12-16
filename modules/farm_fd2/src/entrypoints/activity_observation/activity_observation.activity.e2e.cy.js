@@ -6,7 +6,7 @@ describe('Activity Observation: Activity Type Component', () => {
     cy.login('admin', 'admin');
     cy.visit('fd2/activity_observation/');
 
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation-type"]').should('exist');
   });
 
   afterEach(() => {

@@ -15,7 +15,7 @@ describe('Activity Observation: exists and has main page elements.', () => {
     // Go to the entry point page.
     cy.visit('fd2/activity_observation/');
     // Check that the page loads.
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation"]').should('exist');
   });
 
   /*
@@ -28,7 +28,7 @@ describe('Activity Observation: exists and has main page elements.', () => {
   it('Main entry point elements exist', () => {
     cy.login('admin', 'admin');
     cy.visit('fd2/activity_observation/');
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation-form"]').should('exist');
 
     cy.get('[data-cy="activity-observation"]').should('exist');
     cy.get('[data-cy="activity-observation-card"]').should('be.visible');

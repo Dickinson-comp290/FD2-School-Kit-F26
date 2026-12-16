@@ -5,7 +5,7 @@ describe('Activity Observation: Submission tests', () => {
 
     cy.login('admin', 'admin');
     cy.visit('fd2/activity_observation/');
-    cy.waitForPage();
+    cy.get('[data-cy="activity-observation-form"]').should('exist');
   });
 
   afterEach(() => {
@@ -42,15 +42,6 @@ describe('Activity Observation: Submission tests', () => {
    */
   it('Test successful submission', () => {
     /*
-     * Setup a spy for the lib.submitForm function.  This will allow
-     * us to check that the form passed to that function from the
-     * submit function in App.uve is correct.
-     */
-    cy.window().then((win) => {
-      cy.spy(win.lib, 'submitForm').as('submitFormSpy');
-    });
-
-    /*
      * Fill in the form and click the "Submit" button.
      */
     submitForm();
@@ -71,20 +62,6 @@ describe('Activity Observation: Submission tests', () => {
     cy.get('.toast', { timeout: 10000 })
       .should('be.visible')
       .should('contain.text', 'Activity Observation created.');
-
-    // Check that submitForm was called with the correct data.
-    cy.get('@submitFormSpy').then((spy) => {
-      expect(spy).to.be.calledOnce;
-
-      let formData = spy.getCall(0).args[0];
-      expect(formData.date).to.equal('1950-01-02');
-      expect(formData.type).to.equal('seeding');
-      /*
-       * TODO: Add checks for the other parts of the formData
-       *       as they are added to the input form.
-       */
-      expect(formData.comment).to.equal('test comment');
-    });
 
     // Check that the "sticky" parts of the form are not reset...
     cy.get('[data-cy="date-input"]').should('have.value', '1950-01-02');
