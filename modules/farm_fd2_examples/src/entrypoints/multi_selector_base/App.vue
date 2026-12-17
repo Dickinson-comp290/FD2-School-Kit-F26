@@ -131,6 +131,7 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.selected.push('one')"
+            v-bind:disabled="form.selected.includes('one')"
           >
             Select first option
           </BButton>
