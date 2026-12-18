@@ -166,6 +166,10 @@
         <td>update:selected</td>
         <td>{{ form.selected }}</td>
       </tr>
+      <tr>
+        <td>valid</td>
+        <td>{{ validity.selected }}</td>
+      </tr>
     </tbody>
   </table>
 
