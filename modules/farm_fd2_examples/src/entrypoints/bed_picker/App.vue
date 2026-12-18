@@ -27,30 +27,9 @@
     <thead>
       <th>Prop</th>
       <th>Control</th>
+      <th>Value</th>
     </thead>
     <tbody>
-      <tr>
-        <td>required</td>
-        <td>
-          <BFormCheckbox
-            id="required-checkbox"
-            data-cy="required-checkbox"
-            switch
-            v-model="required"
-          />
-        </td>
-      </tr>
-      <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-      </tr>
       <tr>
         <td>location</td>
         <td>
@@ -102,6 +81,7 @@
             </BFormRadio>
           </BFormRadioGroup>
         </td>
+        <td>{{ location }}</td>
       </tr>
       <tr>
         <td>picked</td>
@@ -125,7 +105,34 @@
             Toggle first bed
           </BButton>
         </td>
+        <td>{{ form.beds }}</td>
       </tr>
+      <tr>
+        <td>required</td>
+        <td>
+          <BFormCheckbox
+            id="required-checkbox"
+            data-cy="required-checkbox"
+            switch
+            v-model="required"
+          />
+        </td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+
+        <td>{{ required }}</td>
+      </tr>
+      
+      
     </tbody>
   </table>
 
@@ -137,7 +144,7 @@
     </thead>
     <tbody>
       <tr>
-        <td>picked</td>
+        <td>update:picked</td>
         <td>{{ form.beds }}</td>
       </tr>
       <tr>
