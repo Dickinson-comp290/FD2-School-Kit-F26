@@ -22,7 +22,7 @@
                 id="sort-order-button-letters"
                 data-cy="sort-order-button-letters"
                 v-bind:label="label"
-                v-bind:sortOrder="sortColumn === label ? sortOrder : 'none'"
+                v-bind:sortOrder="sortColumn === 'letters' ? sortOrder : 'none'"
                 v-on:sort="handleSort"
                 v-on:ready="createdCount++"
               />
@@ -150,8 +150,10 @@
             Desc
           </BButton>
         </div>
-      </td>
-      <td>{{ sortColumn }} / {{ sortOrder }}</td>
+        </td>
+      <td>
+    <pre>{{ JSON.stringify({ label: label, sortOrder: sortOrder }, null, 2) }}</pre>
+</td>
     </tr>
   </tbody>
 </table>
@@ -165,14 +167,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>sortColumn</td>
-          <td>{{ sortColumn }}</td>
-        </tr>
-        <tr>
-          <td>sortOrder</td>
-          <td>{{ sortOrder }}</td>
-        </tr>
+          <tr>
+             <td>sort</td>
+             <td><pre>{{ JSON.stringify(sortEventPayload, null, 2) }}</pre></td>
+          </tr>
       </tbody>
     </table>
 
@@ -203,6 +201,8 @@ export default {
       sortColumn: 'letters',
       sortOrder: 'none',
       createdCount: 0,
+      sortEventPayload: {},
+      label: 'letters',
     };
   },
   computed: {
@@ -228,9 +228,13 @@ export default {
     },
   },
   methods: {
-    handleSort({ label, sortOrder }) {
-      this.sortColumn = label;
-      this.sortOrder = sortOrder;
+    handleSort(payload) {
+      this.sortEventPayload = payload;
+      this.sortColumn = payload.label === this.label ? 'letters' : payload.label;
+      this.sortOrder = payload.sortOrder;
+    },
+    setSortColumn(column) {
+      this.sortColumn = column;
     },
     toggleSort(column) {
       this.sortColumn = column;
