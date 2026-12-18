@@ -21,7 +21,7 @@
               <SortOrderButton
                 id="sort-order-button-letters"
                 data-cy="sort-order-button-letters"
-                v-bind:label="'letters'"
+                v-bind:label="label"
                 v-bind:sortOrder="sortColumn === 'letters' ? sortOrder : 'none'"
                 v-on:sort="handleSort"
                 v-on:ready="createdCount++"
@@ -67,19 +67,34 @@
 
     <h5>Component Props:</h5>
     <table class="example-table">
-      <thead>
-        <tr>
-          <th>Prop</th>
-          <th>Control</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <p>sortOrder</p>
-            <p>(controls the letter column only)</p>
-          </td>
-          <td>
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Control</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <p>label</p>
+        <p>(controls the leftmost column only)</p>
+      </td>
+      <td>
+        <BFormInput
+          id="label-input"
+          data-cy="label-input"
+          v-model="label"
+        />
+      </td>
+      <td>{{ label }}</td>
+    </tr>
+    <tr>
+      <td>
+        <p>sortOrder</p>
+        <p>(controls the letter column only)</p>
+      </td>
+      <td> 
             <BButton
               id="sort-letters-none"
               data-cy="sort-letters-none"
@@ -120,6 +135,7 @@
               Desc
             </BButton>
           </td>
+          <td>{{ sortColumn === 'letters' ? sortOrder : 'none' }}</td>
         </tr>
       </tbody>
     </table>
