@@ -131,7 +131,6 @@
             variant="outline-primary"
             size="sm"
             v-on:click="this.form.selected.push('one')"
-            v-bind:disabled="form.selected.includes('one')"
           >
             Select first option
           </BButton>
@@ -165,14 +164,6 @@
       <tr>
         <td>update:selected</td>
         <td>{{ form.selected }}</td>
-      </tr>
-      <tr>
-        <td>valid</td>
-        <td>{{ validity.selected }}</td>
-      </tr>
-      <tr>
-        <td>value</td>
-        <td>{{ this.data }}</td>
       </tr>
     </tbody>
   </table>
