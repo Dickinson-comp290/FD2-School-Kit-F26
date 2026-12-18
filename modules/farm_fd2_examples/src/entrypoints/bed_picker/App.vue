@@ -117,6 +117,30 @@
             v-model="required"
           />
         </td>
+        <td>{{ required }}</td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+        <td>{{ validity.showStyling }}</td>
+      </tr>
+      <tr>
+        <td>required</td>
+        <td>
+          <BFormCheckbox
+            id="required-checkbox"
+            data-cy="required-checkbox"
+            switch
+            v-model="required"
+          />
+        </td>
       </tr>
       <tr>
         <td>showValidityStyling</td>
@@ -139,8 +163,10 @@
   <h5>Component Event Payloads:</h5>
   <table class="example-table">
     <thead>
-      <th>Event</th>
-      <th>Payload</th>
+      <tr>
+        <th>Event</th>
+        <th>Payload</th>
+      </tr>
     </thead>
     <tbody>
       <tr>
