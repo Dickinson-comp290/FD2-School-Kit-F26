@@ -22,7 +22,7 @@
                 id="sort-order-button-letters"
                 data-cy="sort-order-button-letters"
                 v-bind:label="label"
-                v-bind:sortOrder="sortColumn === 'letters' ? sortOrder : 'none'"
+                v-bind:sortOrder="sortColumn === label ? sortOrder : 'none'"
                 v-on:sort="handleSort"
                 v-on:ready="createdCount++"
               />
@@ -39,8 +39,8 @@
             </BTh>
             <BTh>
               <SortOrderButton
-                id="sort-order-button-'letters and numbers'"
-                data-cy="sort-order-button-'letters and numbers'"
+                id="sort-order-button-letters-and-numbers"
+                data-cy="sort-order-button-letters-and-numbers"
                 v-bind:label="'letters and numbers'"
                 v-bind:sortOrder="
                   sortColumn === 'letters and numbers' ? sortOrder : 'none'
@@ -66,7 +66,7 @@
     <hr />
 
     <h5>Component Props:</h5>
-    <table class="example-table">
+<table class="example-table">
   <thead>
     <tr>
       <th>Prop</th>
@@ -90,55 +90,71 @@
       <td>{{ label }}</td>
     </tr>
     <tr>
+      <td>sortOrder</td>
       <td>
-        <p>sortOrder</p>
-        <p>(controls the letter column only)</p>
+        <div>
+          <BButton
+            id="sort-column-letters"
+            data-cy="sort-column-letters"
+            v-on:click="setSortColumn('letters')"
+            v-bind:disabled="sortColumn === 'letters'"
+            size="md"
+          >
+            {{ label }}
+          </BButton>
+          <BButton
+            id="sort-column-numbers"
+            data-cy="sort-column-numbers"
+            v-on:click="setSortColumn('numbers')"
+            v-bind:disabled="sortColumn === 'numbers'"
+            size="md"
+          >
+            numbers
+          </BButton>
+          <BButton
+            id="sort-column-both"
+            data-cy="sort-column-both"
+            v-on:click="setSortColumn('letters and numbers')"
+            v-bind:disabled="sortColumn === 'letters and numbers'"
+            size="md"
+          >
+            letters and numbers
+          </BButton>
+        </div>
+        <div>
+          <BButton
+            id="sort-letters-none"
+            data-cy="sort-letters-none"
+            v-on:click="setSortOrder(sortColumn, 'none')"
+            v-bind:disabled="sortOrder === 'none'"
+            size="md"
+          >
+            None
+          </BButton>
+          <BButton
+            id="sort-letters-asc"
+            data-cy="sort-letters-asc"
+            v-on:click="setSortOrder(sortColumn, 'asc')"
+            v-bind:disabled="sortOrder === 'asc'"
+            size="md"
+          >
+            Asc
+          </BButton>
+          <BButton
+            id="sort-letters-desc"
+            data-cy="sort-letters-desc"
+            v-on:click="setSortOrder(sortColumn, 'desc')"
+            v-bind:disabled="sortOrder === 'desc'"
+            size="md"
+          >
+            Desc
+          </BButton>
+        </div>
       </td>
-      <td> 
-            <BButton
-              id="sort-letters-none"
-              data-cy="sort-letters-none"
-              v-on:click="setSortOrder('letters', 'none')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'none'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              None
-            </BButton>
-            <BButton
-              id="sort-letters-asc"
-              data-cy="sort-letters-asc"
-              v-on:click="setSortOrder('letters', 'asc')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'asc'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              Asc
-            </BButton>
-            <BButton
-              id="sort-letters-desc"
-              data-cy="sort-letters-desc"
-              v-on:click="setSortOrder('letters', 'desc')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'desc'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              Desc
-            </BButton>
-          </td>
-          <td>{{ sortColumn === 'letters' ? sortOrder : 'none' }}</td>
-        </tr>
-      </tbody>
-    </table>
+      <td>{{ sortColumn }} / {{ sortOrder }}</td>
+    </tr>
+  </tbody>
+</table>
 
     <h5>Component Event Payloads:</h5>
     <table class="example-table">
