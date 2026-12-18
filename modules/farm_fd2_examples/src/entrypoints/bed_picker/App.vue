@@ -25,11 +25,9 @@
   <h5>Component Props:</h5>
   <table class="example-table">
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Control</th>
-        <th>Value</th>
-      </tr>
+      <th>Prop</th>
+      <th>Control</th>
+      <th>Value</th>
     </thead>
     <tbody>
       <tr>
