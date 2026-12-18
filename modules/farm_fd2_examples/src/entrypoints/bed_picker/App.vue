@@ -131,32 +131,6 @@
         </td>
         <td>{{ validity.showStyling }}</td>
       </tr>
-      <tr>
-        <td>required</td>
-        <td>
-          <BFormCheckbox
-            id="required-checkbox"
-            data-cy="required-checkbox"
-            switch
-            v-model="required"
-          />
-        </td>
-      </tr>
-      <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-
-        <td>{{ required }}</td>
-      </tr>
-      
-      
     </tbody>
   </table>
 
@@ -189,57 +163,57 @@
 </template>
 
 <script>
-import BedPicker from '@comps/BedPicker/BedPicker.vue';
+  import BedPicker from '@comps/BedPicker/BedPicker.vue';
 
-export default {
-  components: {
-    BedPicker,
-  },
-  data() {
-    return {
-      required: true,
-      location: 'ALF',
-      form: {
-        beds: [],
-      },
-      validity: {
-        showStyling: false,
-        beds: true,
-      },
-      createdCount: 0,
-    };
-  },
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      BedPicker,
     },
-  },
-  methods: {
-    toggle(bed) {
-      const index = this.form.beds.indexOf(bed);
-      if (index > -1) {
-        this.form.beds.splice(index, 1);
-      } else {
-        this.form.beds.push(bed);
-      }
+    data() {
+      return {
+        required: true,
+        location: 'ALF',
+        form: {
+          beds: [],
+        },
+        validity: {
+          showStyling: false,
+          beds: true,
+        },
+        createdCount: 0,
+      };
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    methods: {
+      toggle(bed) {
+        const index = this.form.beds.indexOf(bed);
+        if (index > -1) {
+          this.form.beds.splice(index, 1);
+        } else {
+          this.form.beds.push(bed);
+        }
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-bed-picker-hack {
-  display: none;
-}
+  bed-picker-hack {
+    display: none;
+  }
 </style>
