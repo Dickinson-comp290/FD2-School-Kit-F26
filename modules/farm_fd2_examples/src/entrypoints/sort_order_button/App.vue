@@ -21,7 +21,7 @@
               <SortOrderButton
                 id="sort-order-button-letters"
                 data-cy="sort-order-button-letters"
-                v-bind:label="'letters'"
+                v-bind:label="label"
                 v-bind:sortOrder="sortColumn === 'letters' ? sortOrder : 'none'"
                 v-on:sort="handleSort"
                 v-on:ready="createdCount++"
@@ -39,8 +39,8 @@
             </BTh>
             <BTh>
               <SortOrderButton
-                id="sort-order-button-'letters and numbers'"
-                data-cy="sort-order-button-'letters and numbers'"
+                id="sort-order-button-letters-and-numbers"
+                data-cy="sort-order-button-letters-and-numbers"
                 v-bind:label="'letters and numbers'"
                 v-bind:sortOrder="
                   sortColumn === 'letters and numbers' ? sortOrder : 'none'
@@ -66,63 +66,97 @@
     <hr />
 
     <h5>Component Props:</h5>
-    <table class="example-table">
-      <thead>
-        <tr>
-          <th>Prop</th>
-          <th>Control</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <p>sortOrder</p>
-            <p>(controls the letter column only)</p>
-          </td>
-          <td>
-            <BButton
-              id="sort-letters-none"
-              data-cy="sort-letters-none"
-              v-on:click="setSortOrder('letters', 'none')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'none'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              None
-            </BButton>
-            <BButton
-              id="sort-letters-asc"
-              data-cy="sort-letters-asc"
-              v-on:click="setSortOrder('letters', 'asc')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'asc'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              Asc
-            </BButton>
-            <BButton
-              id="sort-letters-desc"
-              data-cy="sort-letters-desc"
-              v-on:click="setSortOrder('letters', 'desc')"
-              :variant="
-                sortColumn === 'letters' && sortOrder === 'desc'
-                  ? 'primary'
-                  : 'outline-primary'
-              "
-              size="md"
-            >
-              Desc
-            </BButton>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+<table class="example-table">
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Control</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <p>label</p>
+        <p>(controls the leftmost column only)</p>
+      </td>
+      <td>
+        <BFormInput
+          id="label-input"
+          data-cy="label-input"
+          v-model="label"
+        />
+      </td>
+      <td>{{ label }}</td>
+    </tr>
+    <tr>
+      <td>sortOrder</td>
+      <td>
+        <div>
+          <BButton
+            id="sort-column-letters"
+            data-cy="sort-column-letters"
+            v-on:click="setSortColumn('letters')"
+            v-bind:disabled="sortColumn === 'letters'"
+            size="md"
+          >
+            {{ label }}
+          </BButton>
+          <BButton
+            id="sort-column-numbers"
+            data-cy="sort-column-numbers"
+            v-on:click="setSortColumn('numbers')"
+            v-bind:disabled="sortColumn === 'numbers'"
+            size="md"
+          >
+            numbers
+          </BButton>
+          <BButton
+            id="sort-column-both"
+            data-cy="sort-column-both"
+            v-on:click="setSortColumn('letters and numbers')"
+            v-bind:disabled="sortColumn === 'letters and numbers'"
+            size="md"
+          >
+            letters and numbers
+          </BButton>
+        </div>
+        <div>
+          <BButton
+            id="sort-letters-none"
+            data-cy="sort-letters-none"
+            v-on:click="setSortOrder(sortColumn, 'none')"
+            v-bind:disabled="sortOrder === 'none'"
+            size="md"
+          >
+            None
+          </BButton>
+          <BButton
+            id="sort-letters-asc"
+            data-cy="sort-letters-asc"
+            v-on:click="setSortOrder(sortColumn, 'asc')"
+            v-bind:disabled="sortOrder === 'asc'"
+            size="md"
+          >
+            Asc
+          </BButton>
+          <BButton
+            id="sort-letters-desc"
+            data-cy="sort-letters-desc"
+            v-on:click="setSortOrder(sortColumn, 'desc')"
+            v-bind:disabled="sortOrder === 'desc'"
+            size="md"
+          >
+            Desc
+          </BButton>
+        </div>
+        </td>
+      <td>
+    <pre>{{ JSON.stringify({ label: label, sortOrder: sortOrder }, null, 2) }}</pre>
+</td>
+    </tr>
+  </tbody>
+</table>
 
     <h5>Component Event Payloads:</h5>
     <table class="example-table">
@@ -133,14 +167,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>sortColumn</td>
-          <td>{{ sortColumn }}</td>
-        </tr>
-        <tr>
-          <td>sortOrder</td>
-          <td>{{ sortOrder }}</td>
-        </tr>
+          <tr>
+             <td>sort</td>
+             <td><pre>{{ JSON.stringify(sortEventPayload, null, 2) }}</pre></td>
+          </tr>
       </tbody>
     </table>
 
@@ -171,6 +201,8 @@ export default {
       sortColumn: 'letters',
       sortOrder: 'none',
       createdCount: 0,
+      sortEventPayload: {},
+      label: 'letters',
     };
   },
   computed: {
@@ -196,9 +228,13 @@ export default {
     },
   },
   methods: {
-    handleSort({ label, sortOrder }) {
-      this.sortColumn = label;
-      this.sortOrder = sortOrder;
+    handleSort(payload) {
+      this.sortEventPayload = payload;
+      this.sortColumn = payload.label === this.label ? 'letters' : payload.label;
+      this.sortOrder = payload.sortOrder;
+    },
+    setSortColumn(column) {
+      this.sortColumn = column;
     },
     toggleSort(column) {
       this.sortColumn = column;
