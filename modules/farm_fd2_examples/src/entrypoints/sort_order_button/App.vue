@@ -158,9 +158,7 @@
             </div>
           </td>
           <td>
-            <pre>{{
-              JSON.stringify({ label: label, sortOrder: sortOrder }, null, 2)
-            }}</pre>
+            <pre>{{ JSON.stringify({ sortColumn: sortColumn, sortOrder: sortOrder }, null, 2) }}</pre>
           </td>
         </tr>
       </tbody>
@@ -241,7 +239,7 @@
       handleSort(payload) {
         this.sortEventPayload = payload;
         this.sortColumn =
-          payload.label === this.label ? 'letters' : payload.label;
+        payload.label === this.label ? 'letters' : payload.label;
         this.sortOrder = payload.sortOrder;
       },
       setSortColumn(column) {
