@@ -8,8 +8,8 @@
   <NumericInput
     id="numeric-input"
     data-cy="numeric-input"
-    invalidFeedbackText="Invalid Number."
-    label="Numeric Input"
+    v-bind:label="this.label"
+    v-bind:invalidFeedbackText="this.invalidFeedBackText"
     v-bind:required="this.required"
     v-bind:decimalPlaces="this.decimalPlaces"
     v-bind:incDecValues="this.incDecValues"
@@ -32,31 +32,10 @@
       <tr>
         <th>Prop</th>
         <th>Control</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>required</td>
-        <td>
-          <BFormCheckbox
-            id="required-checkbox"
-            data-cy="required-checkbox"
-            switch
-            v-model="required"
-          />
-        </td>
-      </tr>
-      <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-      </tr>
       <tr>
         <td>decimalPlaces</td>
         <td>
@@ -73,6 +52,7 @@
             {{ i }}
           </BButton>
         </td>
+        <td>{{ decimalPlaces }}</td>
       </tr>
       <tr>
         <td>incDecValues</td>
@@ -98,70 +78,32 @@
             Add Increment Button
           </BButton>
         </td>
+        <td>{{ incDecValues }}</td>
       </tr>
       <tr>
-        <td>minValue: {{ this.minValue }}</td>
+        <td>invalidFeedbackText</td>
         <td>
-          <BButton
-            id="min-value-decrease-lg"
-            data-cy="min-value-decrease-lg"
-            variant="outline-primary"
-            size="sm"
-            v-on:click="
-              () => {
-                this.minValue -= 100;
-              }
-            "
-            v-bind:disabled="this.minValue - 100 < -1000"
-          >
-            -100
-          </BButton>
-          <BButton
-            id="min-value-decrease"
-            data-cy="min-value-decrease"
-            variant="outline-primary"
-            size="sm"
-            v-on:click="
-              () => {
-                this.minValue -= 10;
-              }
-            "
-            v-bind:disabled="this.minValue - 10 < -1000"
-          >
-            -10
-          </BButton>
-          <BButton
-            id="min-value-increase"
-            data-cy="min-value-increase"
-            variant="outline-primary"
-            size="sm"
-            v-on:click="
-              () => {
-                this.minValue += 10;
-              }
-            "
-            v-bind:disabled="this.minValue + 10 >= this.maxValue"
-          >
-            +10
-          </BButton>
-          <BButton
-            id="min-value-increase-lg"
-            data-cy="min-value-increase-lg"
-            variant="outline-primary"
-            size="sm"
-            v-on:click="
-              () => {
-                this.minValue += 100;
-              }
-            "
-            v-bind:disabled="this.minValue + 100 >= this.maxValue"
-          >
-            +100
-          </BButton>
+          <BFormInput
+            id="invalidFeedbackText-input"
+            data-cy="invalidFeedbackText-input"
+            v-model="invalidFeedbackText"
+          />
         </td>
+        <td>{{ invalidFeedbackText }}</td>
       </tr>
       <tr>
-        <td>maxValue: {{ this.maxValue }}</td>
+        <td>label</td>
+        <td>
+          <BFormInput
+            id="label-input"
+            data-cy="label-input"
+            v-model="label"
+          />
+        </td>
+        <td>{{ label }}</td>
+      </tr>
+      <tr>
+        <td>maxValue</td>
         <td>
           <BButton
             id="max-value-decrease-lg"
@@ -220,6 +162,97 @@
             +100
           </BButton>
         </td>
+        <td>
+          {{ this.maxValue }}
+        </td>
+      </tr>
+      <tr>
+        <td>minValue</td>
+        <td>
+          <BButton
+            id="min-value-decrease-lg"
+            data-cy="min-value-decrease-lg"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="
+              () => {
+                this.minValue -= 100;
+              }
+            "
+            v-bind:disabled="this.minValue - 100 < -1000"
+          >
+            -100
+          </BButton>
+          <BButton
+            id="min-value-decrease"
+            data-cy="min-value-decrease"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="
+              () => {
+                this.minValue -= 10;
+              }
+            "
+            v-bind:disabled="this.minValue - 10 < -1000"
+          >
+            -10
+          </BButton>
+          <BButton
+            id="min-value-increase"
+            data-cy="min-value-increase"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="
+              () => {
+                this.minValue += 10;
+              }
+            "
+            v-bind:disabled="this.minValue + 10 >= this.maxValue"
+          >
+            +10
+          </BButton>
+          <BButton
+            id="min-value-increase-lg"
+            data-cy="min-value-increase-lg"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="
+              () => {
+                this.minValue += 100;
+              }
+            "
+            v-bind:disabled="this.minValue + 100 >= this.maxValue"
+          >
+            +100
+          </BButton>
+        </td>
+        <td>
+          {{ this.minValue }}
+        </td>
+      </tr>
+      <tr>
+        <td>required</td>
+        <td>
+          <BFormCheckbox
+            id="required-checkbox"
+            data-cy="required-checkbox"
+            switch
+            v-model="required"
+          />
+        </td>
+        <td>{{ required }}</td>
+      </tr>
+      <tr>
+        <td>showValidityStyling</td>
+        <td>
+          <BFormCheckbox
+            id="styling-checkbox"
+            data-cy="styling-checkbox"
+            switch
+            v-model="validity.showStyling"
+          />
+        </td>
+        <td>{{ validity.showStyling }}</td>
       </tr>
       <tr>
         <td>value</td>
@@ -270,61 +303,63 @@
 </template>
 
 <script>
-import NumericInput from '@comps/NumericInput/NumericInput.vue';
-import { BButton } from 'bootstrap-vue-next';
+  import NumericInput from '@comps/NumericInput/NumericInput.vue';
+  import { BButton } from 'bootstrap-vue-next';
 
-export default {
-  components: {
-    NumericInput,
-    BButton,
-  },
-  data() {
-    return {
-      required: true,
-      decimalPlaces: 0,
-      incDecValues: [1, 10, 100],
-      maxValue: 1000,
-      minValue: 0,
-      form: {
-        /*
-         * Use a non-zero value here so that the button rounding
-         * effects can be observed.
-         */
-        value: 3,
-      },
-      validity: {
-        showStyling: false,
-        value: true,
-      },
-      createdCount: 0,
-    };
-  },
-  methods: {
-    updateDecimalPlaces(value) {
-      this.decimalPlaces = value;
+  export default {
+    components: {
+      NumericInput,
+      BButton,
     },
-  },
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+    data() {
+      return {
+        required: true,
+        decimalPlaces: 0,
+        incDecValues: [1, 10, 100],
+        maxValue: 1000,
+        minValue: 0,
+        label: 'Numeric Input',
+        invalidFeedbackText: 'Invalid Number.',
+        form: {
+          /*
+           * Use a non-zero value here so that the button rounding
+           * effects can be observed.
+           */
+          value: 3,
+        },
+        validity: {
+          showStyling: false,
+          value: true,
+        },
+        createdCount: 0,
+      };
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    methods: {
+      updateDecimalPlaces(value) {
+        this.decimalPlaces = value;
+      },
+    },
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-numeric-input-hack {
-  display: none;
-}
+  numeric-input-hack {
+    display: none;
+  }
 </style>
