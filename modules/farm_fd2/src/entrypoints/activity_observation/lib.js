@@ -32,7 +32,7 @@ async function submitForm(form) {
     let ops = [];
 
     /*
-     * This sampleOP creates a plant asset to illustrate how an operation works.
+     * This sampleOP creates an observation log using the submitted form values.
      *
      * TODO: Delete or customize this sampleOp and add new operations that
      *       create the logs, assets and quantities needed by the new entry point.
@@ -62,7 +62,7 @@ async function submitForm(form) {
          */
         return await farmosUtil.createObservationLog(
           form.date,
-          'ZUCCHINI', // Just for sampleOp because crop not in App.vue form.
+          form.type, // The selected activity type from the App.vue form.
           form.comment
         );
       },
