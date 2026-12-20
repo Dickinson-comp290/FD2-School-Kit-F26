@@ -1,7 +1,7 @@
 <template>
   <h3>ActivityTypeSelector Example</h3>
   <p data-cy="description">
-    Short description of the component goes here.
+    Select an activity type from the farmOS log categories.
   </p>
 
   <hr />
@@ -14,6 +14,7 @@
     data-cy="activity_type_selector"
     v-bind:required="required"
     v-bind:showValidityStyling="validity.showStyling"
+    v-model:selected="form.selected"
     v-on:valid="
       (valid) => {
         validity.valid = valid;
@@ -54,6 +55,31 @@
           />
         </td>
       </tr>
+      <tr>
+        <td>selected</td>
+        <td>
+          <BButton
+            id="select-seeding-button"
+            data-cy="select-seeding-button"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="form.selected = 'seeding'"
+            v-bind:disabled="form.selected == 'seeding'"
+          >
+            Select Seeding
+          </BButton>
+          <BButton
+            id="clear-selected-button"
+            data-cy="clear-selected-button"
+            variant="outline-primary"
+            size="sm"
+            v-on:click="form.selected = ''"
+            v-bind:disabled="form.selected == ''"
+          >
+            Clear
+          </BButton>
+        </td>
+      </tr>
       <!-- Add additional <tr> elements and controls for new props 
            here as they are added to the component. See the other
            examples and their App.vue files for samples -->
@@ -70,6 +96,10 @@
     </thead>
     <tbody>
       <tr>
+        <td>update:selected</td>
+        <td>{{ form.selected }}</td>
+      </tr>
+      <tr>
         <td>valid</td>
         <td>{{ validity.valid }}</td>
       </tr>
@@ -85,69 +115,70 @@
 </template>
 
 <script>
-/*
- * Import the components being used in this example here.
- */
+  /*
+   * Import the components being used in this example here.
+   */
 
-import ActivityTypeSelector from '@comps/ActivityTypeSelector/ActivityTypeSelector.vue';
+  import ActivityTypeSelector from '@comps/ActivityTypeSelector/ActivityTypeSelector.vue';
 
-export default {
-  components: {
-    /**
-     * List the components being used in this example here.
-     */
-     ActivityTypeSelector,
-  },
-  data() {
-    return {
-      required: true,
-      form: {
-        /*
-         * Add elements here to hold each of the values that this component collects.
-         * This models how form data is collected in entry points, where the
-         * form element is passed to lib.js, which uses it to submit data to
-         * the farmOS server.
-         */ 
-      },
-      validity: {
-        /* 
-         * Indicates if the validity styling should be shown. In this example it's
-         * value is v-modeled to the toggle switch input above, and to the showValidityStyling prop
-         * of the component in the template.  In an entry point this is replaced by the
-         * showValidityStyling computed property.
-         */
-        showStyling: false,
-        /*
-         * Add a new element here to hold the validity of each of the components in this component.
-         * See the other examples and their App.vue files for samples.
-         */
-        valid: true,
-      },
-      createdCount: 0,
-    };
-  },
-  methods: {},
-  computed: {
-    pageDoneLoading() {
-      return this.createdCount == 2;
+  export default {
+    components: {
+      /**
+       * List the components being used in this example here.
+       */
+      ActivityTypeSelector,
     },
-  },
-  created() {
-    this.createdCount++;
-  },
-};
+    data() {
+      return {
+        required: true,
+        form: {
+          selected: '',
+          /*
+           * Add elements here to hold each of the values that this component collects.
+           * This models how form data is collected in entry points, where the
+           * form element is passed to lib.js, which uses it to submit data to
+           * the farmOS server.
+           */
+        },
+        validity: {
+          /*
+           * Indicates if the validity styling should be shown. In this example it's
+           * value is v-modeled to the toggle switch input above, and to the showValidityStyling prop
+           * of the component in the template.  In an entry point this is replaced by the
+           * showValidityStyling computed property.
+           */
+          showStyling: false,
+          /*
+           * Add a new element here to hold the validity of each of the components in this component.
+           * See the other examples and their App.vue files for samples.
+           */
+          valid: true,
+        },
+        createdCount: 0,
+      };
+    },
+    methods: {},
+    computed: {
+      pageDoneLoading() {
+        return this.createdCount == 2;
+      },
+    },
+    created() {
+      this.createdCount++;
+    },
+  };
 </script>
 
 <style>
-@import url('@css/fd2-examples.css');
-@import url('@css/fd2-mobile.css');
+  @import url('@css/fd2-examples.css');
+  @import url('@css/fd2-mobile.css');
 
-/**
+  /**
  * This ensures that the css for this file is picked up by the builder.
  * Not sure why this is necessary, but without it the css imports
  * above are not processed.
  */
-activity_type_selector-hack {
-  display: none;
-}
+  activity_type_selector-hack {
+    display: none;
+  }
 </style>

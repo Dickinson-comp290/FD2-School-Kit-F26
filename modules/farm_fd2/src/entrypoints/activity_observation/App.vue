@@ -76,13 +76,10 @@
         />
 
         <!-- Activity Type -->
-        <SelectorBase
+        <ActivityTypeSelector
           id="activity-observation-type"
           data-cy="activity-observation-type"
           required
-          label="Type"
-          invalidFeedbackText="An activity type is required."
-          v-bind:options="activityTypes"
           v-model:selected="form.type"
           v-bind:showValidityStyling="validity.show"
           v-on:valid="
@@ -142,22 +139,19 @@
   import DateSelector from '@comps/DateSelector/DateSelector.vue';
   import CommentBox from '@comps/CommentBox/CommentBox.vue';
   import SubmitResetButtons from '@comps/SubmitResetButtons/SubmitResetButtons.vue';
-  import SelectorBase from '@comps/SelectorBase/SelectorBase.vue';
+  import ActivityTypeSelector from '@comps/ActivityTypeSelector/ActivityTypeSelector.vue';
   import * as uiUtil from '@libs/uiUtil/uiUtil.js';
-  import * as farmosUtil from '@libs/farmosUtil/farmosUtil.js';
   import { lib } from './lib.js';
 
   export default {
     components: {
       DateSelector,
-      SelectorBase,
+      ActivityTypeSelector,
       CommentBox,
       SubmitResetButtons,
     },
     data() {
       return {
-        activityTypes: [],
-
         /*
          * The `data.form` object is used to hold all of the data that is
          * collected from the form. This data is stored in a single
@@ -408,12 +402,7 @@
      * by the individual Vue Components used in the page and this hook
      * will simply increment `this.createdCount`.
      */
-    async created() {
-      let logCategoryObjects = await farmosUtil.getLogCategories();
-      this.activityTypes = logCategoryObjects.map(
-        (category) => category.attributes.name
-      );
-
+    created() {
       this.createdCount++;
 
       if (window.Cypress) {
