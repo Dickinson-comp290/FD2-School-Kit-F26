@@ -27,30 +27,9 @@
     <thead>
       <th>Prop</th>
       <th>Control</th>
+      <th>Value</th>
     </thead>
     <tbody>
-      <tr>
-        <td>required</td>
-        <td>
-          <BFormCheckbox
-            id="required-checkbox"
-            data-cy="required-checkbox"
-            switch
-            v-model="required"
-          />
-        </td>
-      </tr>
-      <tr>
-        <td>showValidityStyling</td>
-        <td>
-          <BFormCheckbox
-            id="styling-checkbox"
-            data-cy="styling-checkbox"
-            switch
-            v-model="validity.showStyling"
-          />
-        </td>
-      </tr>
       <tr>
         <td>location</td>
         <td>
@@ -102,6 +81,7 @@
             </BFormRadio>
           </BFormRadioGroup>
         </td>
+        <td>{{ location }}</td>
       </tr>
       <tr>
         <td>picked</td>
@@ -125,7 +105,35 @@
             Toggle first bed
           </BButton>
         </td>
+        <td>{{ form.beds }}</td>
       </tr>
+      <tr>
+  <td>required</td>
+  <td>
+    <BFormCheckbox
+      id="required-checkbox"
+      data-cy="required-checkbox"
+      switch
+      v-model="required"
+    />
+  </td>
+  <td>{{ required }}</td>
+</tr>
+
+<tr>
+  <td>showValidityStyling</td>
+  <td>
+    <BFormCheckbox
+      id="styling-checkbox"
+      data-cy="styling-checkbox"
+      switch
+      v-model="validity.showStyling"
+    />
+  </td>
+  <td>{{ validity.showStyling }}</td>
+</tr>
+      
+      
     </tbody>
   </table>
 
@@ -137,12 +145,12 @@
     </thead>
     <tbody>
       <tr>
-        <td>picked</td>
+        <td>update:picked</td>
         <td>{{ form.beds }}</td>
       </tr>
       <tr>
-        <td>valid</td>
-        <td>{{ validity.beds }}</td>
+          <td>update:valid</td>
+          <td>{{ validity.beds }}</td>
       </tr>
     </tbody>
   </table>
@@ -201,11 +209,6 @@ export default {
 @import url('@css/fd2-examples.css');
 @import url('@css/fd2-mobile.css');
 
-/**
- * This ensures that the css for this file is picked up by the builder.
- * Not sure why this is necessary, but without it the css imports
- * above are not processed.
- */
 bed-picker-hack {
   display: none;
 }
